@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سياسة الخصوصية — نشاط</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark:   #1B5E20;
+      --green-mid:    #2E7D32;
+      --green-accent: #4CAF50;
+      --green-light:  #81C784;
+      --green-pale:   #E8F5E9;
+      --green-faint:  #F1F8E9;
+      --text-primary: #1A1A1A;
+      --text-body:    #374151;
+      --text-muted:   #6B7280;
+      --divider:      #D1FAE5;
+      --white:        #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--green-faint);
+      color: var(--text-body);
+      min-height: 100vh;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, #388E3C 100%);
+      padding: 64px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(76,175,80,.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(129,199,132,.12) 0%, transparent 40%);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 13px;
+      color: rgba(255,255,255,.85);
+      margin-bottom: 24px;
+      backdrop-filter: blur(6px);
+      animation: fadeDown .6s ease both;
+    }
+
+    .hero-icon {
+      width: 80px; height: 80px;
+      background: rgba(255,255,255,.15);
+      border-radius: 24px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 38px;
+      animation: fadeDown .7s ease both;
+      border: 1px solid rgba(255,255,255,.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+      animation: fadeDown .8s ease both;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: rgba(255,255,255,.75);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+      animation: fadeDown .9s ease both;
+    }
+
+    /* wave divider */
+    .wave {
+      display: block;
+      margin-top: -2px;
+      width: 100%;
+      color: var(--green-faint);
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* ── QUICK BADGES ── */
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 40px 0 48px;
+      animation: fadeUp .6s .3s ease both;
+    }
+
+    .badge {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--white);
+      border: 1.5px solid var(--divider);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-dark);
+      box-shadow: 0 2px 8px rgba(27,94,32,.06);
+    }
+
+    .badge-dot {
+      width: 8px; height: 8px;
+      background: var(--green-accent);
+      border-radius: 50%;
+    }
+
+    /* ── SECTION CARD ── */
+    .section {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px 36px;
+      margin-bottom: 16px;
+      border: 1.5px solid var(--divider);
+      box-shadow: 0 2px 12px rgba(27,94,32,.05);
+      animation: fadeUp .5s ease both;
+      transition: box-shadow .2s, transform .2s;
+    }
+
+    .section:hover {
+      box-shadow: 0 8px 28px rgba(27,94,32,.10);
+      transform: translateY(-2px);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .icon-green  { background: var(--green-pale); }
+    .icon-blue   { background: #E3F2FD; }
+    .icon-orange { background: #FFF3E0; }
+    .icon-red    { background: #FFEBEE; }
+    .icon-purple { background: #F3E5F5; }
+    .icon-teal   { background: #E0F2F1; }
+    .icon-amber  { background: #FFFDE7; }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .section-body {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: var(--text-body);
+    }
+
+    .section-body strong {
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .highlight-box {
+      background: var(--green-faint);
+      border-right: 3px solid var(--green-accent);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    /* ── CONTACT CARD ── */
+    .contact-card {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+      margin-bottom: 16px;
+      color: #fff;
+      box-shadow: 0 8px 32px rgba(27,94,32,.25);
+      animation: fadeUp .5s ease both;
+    }
+
+    .contact-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      font-size: 14px;
+      opacity: .8;
+      margin-bottom: 20px;
+    }
+
+    .email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.15);
+      border: 1.5px solid rgba(255,255,255,.35);
+      border-radius: 100px;
+      padding: 12px 28px;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background .2s, transform .15s;
+      backdrop-filter: blur(6px);
+    }
+
+    .email-btn:hover {
+      background: rgba(255,255,255,.25);
+      transform: translateY(-1px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--divider);
+    }
+
+    footer span { color: var(--green-accent); font-weight: 700; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section:nth-child(1) { animation-delay: .10s; }
+    .section:nth-child(2) { animation-delay: .18s; }
+    .section:nth-child(3) { animation-delay: .26s; }
+    .section:nth-child(4) { animation-delay: .34s; }
+    .section:nth-child(5) { animation-delay: .42s; }
+    .section:nth-child(6) { animation-delay: .50s; }
+    .section:nth-child(7) { animation-delay: .58s; }
+
+    @media (max-width: 520px) {
+      .section { padding: 24px 20px; }
+      .hero { padding: 48px 16px 64px; }
+      .badges { gap: 8px; }
+      .badge { font-size: 12px; padding: 6px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">📄 وثيقة قانونية رسمية</div>
+    <div class="hero-icon">💪</div>
+    <h1>سياسة الخصوصية</h1>
+    <p>تطبيق <strong style="color:#fff">نشاط</strong> — تمارين يومية بالعربي<br>نحن نحترم خصوصيتك بالكامل</p>
+  </header>
+
+  <svg class="wave" viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,48 C360,0 1080,0 1440,48 L1440,48 L0,48 Z" fill="currentColor"/>
+  </svg>
+
+  <div class="container">
+
+    <!-- QUICK BADGES -->
+    <div class="badges">
+      <div class="badge"><div class="badge-dot"></div> لا نجمع بيانات</div>
+      <div class="badge"><div class="badge-dot"></div> بدون إعلانات</div>
+      <div class="badge"><div class="badge-dot"></div> بدون أذونات</div>
+      <div class="badge"><div class="badge-dot"></div> يعمل offline</div>
+      <div class="badge"><div class="badge-dot"></div> تخزين محلي فقط</div>
+    </div>
+
+    <!-- 1. مقدمة -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-green">📋</div>
+        <h2 class="section-title">مقدمة</h2>
+      </div>
+      <p class="section-body">
+        مرحباً بك في تطبيق <strong>نشاط</strong>. نحن نولي خصوصيتك أهمية قصوى ونلتزم بحمايتها بشكل كامل.
+        <br><br>
+        تطبيق نشاط هو تطبيق تمارين يومية يعمل بالكامل دون اتصال بالإنترنت. هذه السياسة توضح بشفافية كيف يتعامل التطبيق مع بياناتك — أو بشكل أدق، كيف أنه <strong>لا يتعامل معها على الإطلاق</strong>.
+      </p>
+    </div>
+
+    <!-- 2. البيانات -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-blue">🔒</div>
+        <h2 class="section-title">البيانات التي نجمعها</h2>
+      </div>
+      <p class="section-body">
+        <strong>لا نجمع أي بيانات شخصية على الإطلاق.</strong>
+        <br><br>
+        لا نطلب اسمك، بريدك الإلكتروني، رقم هاتفك، أو أي معلومات تعريفية أخرى. لا يوجد حساب مستخدم، ولا تسجيل دخول، ولا ملف شخصي.
+      </p>
+      <div class="highlight-box">
+        ✅ التطبيق لا يتواصل مع أي خادم خارجي أو قاعدة بيانات سحابية
+      </div>
+    </div>
+
+    <!-- 3. التخزين المحلي -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-teal">💾</div>
+        <h2 class="section-title">التخزين المحلي</h2>
+      </div>
+      <p class="section-body">
+        يستخدم التطبيق تقنية <strong>Hive</strong> لحفظ بيانات التمارين (التمارين المكتملة وسجل الإنجازات) محلياً على جهازك فقط.
+        <br><br>
+        هذه البيانات:
+        <br>• لا تُرسل إلى أي جهة خارجية
+        <br>• لا يمكن لأحد غيرك الوصول إليها
+        <br>• تُحذف تلقائياً عند حذف التطبيق من جهازك
+      </p>
+    </div>
+
+    <!-- 4. الأذونات -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-orange">🔑</div>
+        <h2 class="section-title">الأذونات المطلوبة</h2>
+      </div>
+      <p class="section-body">
+        <strong>التطبيق لا يطلب أي أذونات من جهازك.</strong>
+        <br><br>
+        لا إذن الكاميرا، لا إذن الموقع، لا إذن الميكروفون، لا إذن الاتصالات. التطبيق بسيط ومباشر — كل ما يحتاجه موجود بداخله.
+      </p>
+      <div class="highlight-box">
+        ✅ صفر أذونات = صفر مخاطر على خصوصيتك
+      </div>
+    </div>
+
+    <!-- 5. الإعلانات -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-red">🚫</div>
+        <h2 class="section-title">الإعلانات</h2>
+      </div>
+      <p class="section-body">
+        لا يحتوي تطبيق نشاط على <strong>أي إعلانات</strong> من أي نوع. لا نستخدم أي شبكة إعلانية، ولا أي SDK للإعلانات، ولا نتتبع سلوكك الإعلاني بأي شكل.
+        <br><br>
+        تجربتك داخل التطبيق نظيفة وخالية تماماً من أي محتوى تجاري.
+      </p>
+    </div>
+
+    <!-- 6. مشاركة البيانات -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-purple">🤝</div>
+        <h2 class="section-title">مشاركة البيانات مع أطراف ثالثة</h2>
+      </div>
+      <p class="section-body">
+        بما أننا لا نجمع أي بيانات، فإننا <strong>لا نشارك أي شيء</strong> مع أي طرف ثالث — سواء كانت شركات، مطورين، أو جهات حكومية.
+        <br><br>
+        لا نبيع البيانات، لا نؤجرها، ولا نتبادلها مع أي جهة كانت، في أي ظرف من الظروف.
+      </p>
+    </div>
+
+    <!-- 7. أمان التطبيق -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-amber">🛡️</div>
+        <h2 class="section-title">أمان التطبيق</h2>
+      </div>
+      <p class="section-body">
+        التطبيق مبني بمعايير أمان عالية. نستخدم تشفير ProGuard لحماية كود التطبيق من العبث والتحليل العكسي.
+        <br><br>
+        بما أن جميع البيانات محلية على جهازك، فإن أمان بياناتك مرتبط مباشرةً بأمان جهازك. ننصحك دائماً بالحفاظ على قفل شاشة جهازك وتحديث نظام التشغيل بانتظام.
+      </p>
+    </div>
+
+    <!-- 8. التغييرات -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-green">🔄</div>
+        <h2 class="section-title">التغييرات على هذه السياسة</h2>
+      </div>
+      <p class="section-body">
+        قد نقوم بتحديث هذه السياسة في المستقبل. في حال إجراء أي تغييرات جوهرية، سنُعلمك عبر تحديث التطبيق أو إضافة إشعار داخله.
+        <br><br>
+        استمرارك في استخدام التطبيق بعد أي تغيير يعني موافقتك على السياسة المحدثة.
+      </p>
+      <div class="highlight-box">
+        📅 آخر تحديث لهذه السياسة: مارس 2025
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="contact-card">
+      <h3>💬 تواصل معنا</h3>
+      <p>لديك سؤال حول سياسة الخصوصية؟ نحن هنا للمساعدة</p>
+      <a href="mailto:aliramadan20087@gmail.com" class="email-btn">
+        ✉️ aliramadan20087@gmail.com
+      </a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2025 تطبيق <span>نشاط</span> — جميع الحقوق محفوظة</p>
+    <p style="margin-top:6px; font-size:12px">صُنع بـ 💚 للمستخدم العربي</p>
+  </footer>
+
+</body>
+</html>
